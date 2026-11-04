@@ -139,6 +139,58 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
             {'time': '09:40 م', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
           ]
         },
+        {
+          'day': 'غداً (الخميس)',
+          'events': [
+            {'time': '03:15 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
+            {'time': '09:30 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+            {'time': '03:50 م', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
+            {'time': '10:20 م', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الجمعة',
+          'events': [
+            {'time': '04:00 ص', 'type': 'مد (High)', 'height': '1.7 م', 'icon': Icons.arrow_upward},
+            {'time': '10:15 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '04:35 م', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
+            {'time': '11:00 م', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'السبت',
+          'events': [
+            {'time': '04:45 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
+            {'time': '11:00 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+            {'time': '05:20 م', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الأحد',
+          'events': [
+            {'time': '05:30 ص', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
+            {'time': '11:45 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
+            {'time': '06:10 م', 'type': 'مد (High)', 'height': '2.0 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الإثنين',
+          'events': [
+            {'time': '12:30 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+            {'time': '06:15 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
+            {'time': '12:30 م', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '07:00 م', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الثلاثاء',
+          'events': [
+            {'time': '01:15 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '07:00 ص', 'type': 'مد (High)', 'height': '1.7 م', 'icon': Icons.arrow_upward},
+            {'time': '01:20 م', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '07:50 م', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
+          ]
+        },
       ]
     },
     'ميناء صحار': {
@@ -161,6 +213,61 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           'events': [
             {'time': '04:10 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
             {'time': '10:30 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+            {'time': '04:50 م', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
+            {'time': '11:10 م', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'غداً (الخميس)',
+          'events': [
+            {'time': '04:55 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '11:15 ص', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
+            {'time': '05:35 م', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الجمعة',
+          'events': [
+            {'time': '12:00 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+            {'time': '05:40 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '12:05 م', 'type': 'مد (High)', 'height': '2.6 م', 'icon': Icons.arrow_upward},
+            {'time': '06:20 م', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'السبت',
+          'events': [
+            {'time': '12:50 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+            {'time': '06:25 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '12:55 م', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+            {'time': '07:05 م', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الأحد',
+          'events': [
+            {'time': '01:40 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
+            {'time': '07:15 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
+            {'time': '01:45 م', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+            {'time': '07:55 م', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الإثنين',
+          'events': [
+            {'time': '02:30 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
+            {'time': '08:05 ص', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
+            {'time': '02:35 م', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
+            {'time': '08:45 م', 'type': 'جزر (Low)', 'height': '1.1 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الثلاثاء',
+          'events': [
+            {'time': '03:20 ص', 'type': 'مد (High)', 'height': '2.0 م', 'icon': Icons.arrow_upward},
+            {'time': '08:55 ص', 'type': 'جزر (Low)', 'height': '1.1 م', 'icon': Icons.arrow_downward},
+            {'time': '03:25 م', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
+            {'time': '09:35 م', 'type': 'جزر (Low)', 'height': '1.2 م', 'icon': Icons.arrow_downward},
           ]
         },
       ]
@@ -185,6 +292,60 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           'events': [
             {'time': '01:50 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
             {'time': '08:10 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '02:30 م', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+            {'time': '09:00 م', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'غداً (الخميس)',
+          'events': [
+            {'time': '02:40 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
+            {'time': '09:00 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '03:20 م', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+            {'time': '09:50 م', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الجمعة',
+          'events': [
+            {'time': '03:30 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+            {'time': '09:50 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+            {'time': '04:10 م', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
+            {'time': '10:40 م', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'السبت',
+          'events': [
+            {'time': '04:20 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
+            {'time': '10:40 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '05:00 م', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الأحد',
+          'events': [
+            {'time': '05:10 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
+            {'time': '11:30 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '05:50 م', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الإثنين',
+          'events': [
+            {'time': '12:10 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
+            {'time': '06:00 ص', 'type': 'مد (High)', 'height': '2.0 م', 'icon': Icons.arrow_upward},
+            {'time': '12:20 م', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
+            {'time': '06:40 م', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'الثلاثاء',
+          'events': [
+            {'time': '01:00 ص', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
+            {'time': '06:50 ص', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
+            {'time': '01:10 م', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
+            {'time': '07:30 م', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
           ]
         },
       ]
@@ -209,6 +370,61 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           'events': [
             {'time': '05:00 ص', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
             {'time': '11:20 ص', 'type': 'مد (High)', 'height': '2.8 م', 'icon': Icons.arrow_upward},
+            {'time': '05:40 م', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
+            {'time': '11:55 م', 'type': 'مد (High)', 'height': '2.7 م', 'icon': Icons.arrow_upward},
+          ]
+        },
+        {
+          'day': 'غداً (الخميس)',
+          'events': [
+            {'time': '05:50 ص', 'type': 'جزر (Low)', 'height': '0.3 م', 'icon': Icons.arrow_downward},
+            {'time': '12:10 م', 'type': 'مد (High)', 'height': '2.9 م', 'icon': Icons.arrow_upward},
+            {'time': '06:30 م', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الجمعة',
+          'events': [
+            {'time': '12:45 ص', 'type': 'مد (High)', 'height': '2.8 م', 'icon': Icons.arrow_upward},
+            {'time': '06:40 ص', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
+            {'time': '01:00 م', 'type': 'مد (High)', 'height': '3.0 م', 'icon': Icons.arrow_upward},
+            {'time': '07:20 م', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'السبت',
+          'events': [
+            {'time': '01:35 ص', 'type': 'مد (High)', 'height': '2.7 م', 'icon': Icons.arrow_upward},
+            {'time': '07:30 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
+            {'time': '01:50 م', 'type': 'مد (High)', 'height': '2.8 م', 'icon': Icons.arrow_upward},
+            {'time': '08:10 م', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الأحد',
+          'events': [
+            {'time': '02:25 ص', 'type': 'مد (High)', 'height': '2.6 م', 'icon': Icons.arrow_upward},
+            {'time': '08:20 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
+            {'time': '02:40 م', 'type': 'مد (High)', 'height': '2.7 م', 'icon': Icons.arrow_upward},
+            {'time': '09:00 م', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الإثنين',
+          'events': [
+            {'time': '03:15 ص', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
+            {'time': '09:10 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
+            {'time': '03:30 م', 'type': 'مد (High)', 'height': '2.6 م', 'icon': Icons.arrow_upward},
+            {'time': '09:50 م', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+          ]
+        },
+        {
+          'day': 'الثلاثاء',
+          'events': [
+            {'time': '04:05 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
+            {'time': '10:00 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
+            {'time': '04:20 م', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
+            {'time': '10:40 م', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
           ]
         },
       ]
@@ -502,7 +718,6 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
     );
   }
 
-  // تذييل حقوق الملكية وتوقيع المطور باسمك
   Widget _buildFooterCopyright() {
     return Column(
       children: const [
