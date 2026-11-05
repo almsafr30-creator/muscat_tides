@@ -1,6 +1,7 @@
 name: muscat_tides
-description: "تطبيق مواعيد المد والجزر في سلطنة عمان"
+description: "تطبيق مواعيد المد والجزر في سلطنة عمان وميناء مسقط"
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
@@ -10,7 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.2.0
-  fl_chart: ^0.68.0
+  cupertino_icons: ^1.0.6
 
 dev_dependencies:
   flutter_test:
