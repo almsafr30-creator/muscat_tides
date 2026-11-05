@@ -22,9 +22,10 @@ jobs:
           flutter-version: '3.19.6'
           channel: 'stable'
           cache: true
+          android: true
 
-      - name: Clean project
-        run: flutter clean
+      - name: Accept Android licenses
+        run: yes | flutter doctor --android-licenses
 
       - name: Get dependencies
         run: flutter pub get
