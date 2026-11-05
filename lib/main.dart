@@ -53,6 +53,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       'weekly': [
         {
           'day': 'اليوم (الأربعاء)',
+          'status': 'مد قادم (1.8 متر)',
+          'wind': '14 عقدة - شمالية غربية',
+          'wave': '1.2 إلى 1.8 متر (بحر متوسط الموج)',
+          'moon': 'بدر (مضاء 98%) - مناسب جداً',
+          'fishing': 'أيام حمل (ممتازة جداً للصيد وحركة المياه قوية)',
           'events': [
             {'time': '03:15 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
             {'time': '09:40 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
@@ -62,6 +67,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'غداً (الخميس)',
+          'status': 'مد مستقر (1.9 متر)',
+          'wind': '12 عقدة - شمالية شرقية',
+          'wave': '1.0 إلى 1.5 متر (بحر خفيف إلى معتدل)',
+          'moon': 'بدر تناقصي (مضاء 95%)',
+          'fishing': 'أيام حمل (جيدة جداً لصيد الأسماك الساحلية)',
           'events': [
             {'time': '04:00 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
             {'time': '10:20 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
@@ -71,6 +81,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الجمعة',
+          'status': 'جزر جاري (0.7 متر)',
+          'wind': '10 عقد - شمالية غربية خفيفة',
+          'wave': '0.8 إلى 1.2 متر (بحر هادئ نسبياً)',
+          'moon': 'أحدب متضائل (مضاء 90%)',
+          'fishing': 'أيام حمل (مواتية للصيد في الصباح الباكر)',
           'events': [
             {'time': '04:45 ص', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
             {'time': '11:05 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
@@ -80,6 +95,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'السبت',
+          'status': 'مد عالي (2.2 متر)',
+          'wind': '15 عقدة - غربية نشطة',
+          'wave': '1.5 إلى 2.0 متر (بحر معتدل الموج)',
+          'moon': 'أحدب متضائل (مضاء 85%)',
+          'fishing': 'بدء الانتقال لفترة الفساد (حركة مياه متوسطة)',
           'events': [
             {'time': '05:30 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
             {'time': '11:50 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
@@ -88,6 +108,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الأحد',
+          'status': 'جزر قادم (0.6 متر)',
+          'wind': '11 عقدة - شرقية',
+          'wave': '1.0 متر (بحر خفيف)',
+          'moon': 'تربيع أول (مضاء 75%)',
+          'fishing': 'أيام فساد (حركة المياه ضعيفة، يفضل الصيد السطحي)',
           'events': [
             {'time': '12:20 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
             {'time': '06:15 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
@@ -97,6 +122,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الإثنين',
+          'status': 'مد مستقر (2.0 متر)',
+          'wind': '9 عقد - متغيرة الاتجاه',
+          'wave': '0.8 متر (بحر هادئ)',
+          'moon': 'هلال متضائل (مضاء 60%)',
+          'fishing': 'أيام فساد (النشاط محصور في الساعات الأولى)',
           'events': [
             {'time': '01:00 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
             {'time': '07:00 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -106,6 +136,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الثلاثاء',
+          'status': 'جزر جاري (0.8 متر)',
+          'wind': '13 عقدة - شمالية شرقية',
+          'wave': '1.2 متر (بحر متوسط)',
+          'moon': 'هلال متضائل (مضاء 45%)',
+          'fishing': 'أيام فساد (تتحسن تدريجياً نحو المساء)',
           'events': [
             {'time': '01:45 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
             {'time': '07:50 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
@@ -132,6 +167,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       'weekly': [
         {
           'day': 'اليوم (الأربعاء)',
+          'status': 'جزر جاري (0.9 متر)',
+          'wind': '18 عقدة - جنوبية غربية',
+          'wave': '2.0 إلى 2.5 متر (بحر هائج نسبياً)',
+          'moon': 'بدر (مضاء 98%)',
+          'fishing': 'أيام فساد (حركة المياه ضعيفة، يفضل الصيد في الساعات الأولى)',
           'events': [
             {'time': '02:30 ص', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
             {'time': '08:50 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
@@ -141,6 +181,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'غداً (الخميس)',
+          'status': 'مد قادم (1.8 متر)',
+          'wind': '16 عقدة - جنوبية',
+          'wave': '1.8 إلى 2.2 متر (بحر متوسط إلى هائج)',
+          'moon': 'بدر تناقصي (مضاء 95%)',
+          'fishing': 'حركة معتدلة، الحذر عند ارتياد الشواطئ المفتوحة',
           'events': [
             {'time': '03:15 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
             {'time': '09:30 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
@@ -150,6 +195,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الجمعة',
+          'status': 'جزر مستقر (0.7 متر)',
+          'wind': '14 عقدة - جنوبية غربية',
+          'wave': '1.5 إلى 2.0 متر (بحر معتدل)',
+          'moon': 'أحدب متضائل (مضاء 90%)',
+          'fishing': 'صيد جيد في الخلجان والمناطق المحمية',
           'events': [
             {'time': '04:00 ص', 'type': 'مد (High)', 'height': '1.7 م', 'icon': Icons.arrow_upward},
             {'time': '10:15 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -159,6 +209,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'السبت',
+          'status': 'مد عالي (1.9 متر)',
+          'wind': '15 عقدة - جنوبية',
+          'wave': '1.6 إلى 2.1 متر (بحر معتدل)',
+          'moon': 'أحدب متضائل (مضاء 85%)',
+          'fishing': 'نشاط جيد للأسماك الساحلية',
           'events': [
             {'time': '04:45 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
             {'time': '11:00 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
@@ -167,6 +222,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الأحد',
+          'status': 'جزر قادم (0.5 متر)',
+          'wind': '12 عقدة - جنوبية غربية',
+          'wave': '1.4 إلى 1.8 متر (بحر متوسط الموج)',
+          'moon': 'تربيع أول (مضاء 75%)',
+          'fishing': 'أيام فساد (حركة المياه هادئة ومناسبة للصيد الخفيف)',
           'events': [
             {'time': '05:30 ص', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
             {'time': '11:45 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
@@ -175,6 +235,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الإثنين',
+          'status': 'مد مستقر (1.8 متر)',
+          'wind': '11 عقدة - جنوبية',
+          'wave': '1.2 إلى 1.6 متر (بحر معتدل)',
+          'moon': 'هلال متضائل (مضاء 60%)',
+          'fishing': 'ظروف جيدة للصيد الهادئ',
           'events': [
             {'time': '12:30 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
             {'time': '06:15 ص', 'type': 'مد (High)', 'height': '1.8 م', 'icon': Icons.arrow_upward},
@@ -184,6 +249,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الثلاثاء',
+          'status': 'جزر جاري (0.8 متر)',
+          'wind': '13 عقدة - جنوبية غربية',
+          'wave': '1.5 إلى 1.9 متر (بحر متوسط)',
+          'moon': 'هلال متضائل (مضاء 45%)',
+          'fishing': 'حركة مياه متوسطة',
           'events': [
             {'time': '01:15 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
             {'time': '07:00 ص', 'type': 'مد (High)', 'height': '1.7 م', 'icon': Icons.arrow_upward},
@@ -210,6 +280,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       'weekly': [
         {
           'day': 'اليوم (الأربعاء)',
+          'status': 'مد مستقر (2.0 متر)',
+          'wind': '10 عقد - شرقية خفيفة',
+          'wave': '0.8 إلى 1.2 متر (بحر خفيف الموج)',
+          'moon': 'بدر (مضاء 98%)',
+          'fishing': 'أيام حمل (ممتازة لصيد الأسماك الساحلية)',
           'events': [
             {'time': '04:10 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
             {'time': '10:30 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
@@ -219,6 +294,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'غداً (الخميس)',
+          'status': 'مد عالي (2.5 متر)',
+          'wind': '8 عقد - شمالية شرقية',
+          'wave': '0.7 إلى 1.0 متر (بحر هادئ)',
+          'moon': 'بدر تناقصي (مضاء 95%)',
+          'fishing': 'ممتازة للصيد بالسنارة والشواطئ',
           'events': [
             {'time': '04:55 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
             {'time': '11:15 ص', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
@@ -227,6 +307,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الجمعة',
+          'status': 'جزر قادم (0.7 متر)',
+          'wind': '9 عقد - شرقية',
+          'wave': '0.8 إلى 1.1 متر (بحر خفيف)',
+          'moon': 'أحدب متضائل (مضاء 90%)',
+          'fishing': 'أيام حمل ممتازة للصيد الوفير',
           'events': [
             {'time': '12:00 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
             {'time': '05:40 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -236,6 +321,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'السبت',
+          'status': 'مد عالي (2.4 متر)',
+          'wind': '11 عقدة - شمالية غربية',
+          'wave': '1.0 إلى 1.4 متر (بحر خفيف إلى معتدل)',
+          'moon': 'أحدب متضائل (مضاء 85%)',
+          'fishing': 'نشاط جيد في المياه الضحلة',
           'events': [
             {'time': '12:50 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
             {'time': '06:25 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
@@ -245,6 +335,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الأحد',
+          'status': 'جزر مستقر (0.9 متر)',
+          'wind': '7 عقد - متغيرة الاتجاه',
+          'wave': '0.6 إلى 0.9 متر (بحر هادئ)',
+          'moon': 'تربيع أول (مضاء 75%)',
+          'fishing': 'أيام فساد (حركة المياه هادئة)',
           'events': [
             {'time': '01:40 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
             {'time': '07:15 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
@@ -254,6 +349,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الإثنين',
+          'status': 'مد مستقر (2.1 متر)',
+          'wind': '10 عقد - شرقية',
+          'wave': '0.9 متر (بحر هادئ)',
+          'moon': 'هلال متضائل (مضاء 60%)',
+          'fishing': 'صيد متوسط الاستقرار',
           'events': [
             {'time': '02:30 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
             {'time': '08:05 ص', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
@@ -263,6 +363,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الثلاثاء',
+          'status': 'جزر جاري (1.1 متر)',
+          'wind': '12 عقدة - شمالية شرقية',
+          'wave': '1.1 متر (بحر خفيف)',
+          'moon': 'هلال متضائل (مضاء 45%)',
+          'fishing': 'حركة المياه هادئة ومقبولة للصيد',
           'events': [
             {'time': '03:20 ص', 'type': 'مد (High)', 'height': '2.0 م', 'icon': Icons.arrow_upward},
             {'time': '08:55 ص', 'type': 'جزر (Low)', 'height': '1.1 م', 'icon': Icons.arrow_downward},
@@ -289,6 +394,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       'weekly': [
         {
           'day': 'اليوم (الأربعاء)',
+          'status': 'جزر قادم (1.2 متر)',
+          'wind': '15 عقدة - شمالية شرقية',
+          'wave': '1.5 متر (بحر معتدل)',
+          'moon': 'بدر (مضاء 98%)',
+          'fishing': 'أيام حمل (حركة جيدة ومناسبة للصيد بالجر)',
           'events': [
             {'time': '01:50 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
             {'time': '08:10 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
@@ -298,6 +408,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'غداً (الخميس)',
+          'status': 'مد عالي (2.4 متر)',
+          'wind': '13 عقدة - شمالية',
+          'wave': '1.3 إلى 1.7 متر (بحر معتدل)',
+          'moon': 'بدر تناقصي (مضاء 95%)',
+          'fishing': 'ممتازة لصيد الأسماك الكبيرة في عرض البحر',
           'events': [
             {'time': '02:40 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
             {'time': '09:00 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -307,6 +422,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الجمعة',
+          'status': 'مد مستقر (2.5 متر)',
+          'wind': '11 عقدة - شرقية',
+          'wave': '1.2 إلى 1.5 متر (بحر معتدل)',
+          'moon': 'أحدب متضائل (مضاء 90%)',
+          'fishing': 'حركة تيارات قوية وممتازة للصيد',
           'events': [
             {'time': '03:30 ص', 'type': 'مد (High)', 'height': '2.3 م', 'icon': Icons.arrow_upward},
             {'time': '09:50 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
@@ -316,6 +436,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'السبت',
+          'status': 'جزر جاري (0.7 متر)',
+          'wind': '14 عقدة - شمالية شرقية',
+          'wave': '1.4 إلى 1.8 متر (بحر متوسط الموج)',
+          'moon': 'أحدب متضائل (مضاء 85%)',
+          'fishing': 'صيد جيد خلال فترات المد والجزر',
           'events': [
             {'time': '04:20 ص', 'type': 'مد (High)', 'height': '2.2 م', 'icon': Icons.arrow_upward},
             {'time': '10:40 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -324,6 +449,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الأحد',
+          'status': 'مد عالي (2.3 متر)',
+          'wind': '10 عقد - متغيرة الاتجاه',
+          'wave': '1.1 إلى 1.4 متر (بحر خفيف إلى معتدل)',
+          'moon': 'تربيع أول (مضاء 75%)',
+          'fishing': 'أيام فساد (حركة مياه هادئة، يفضل الصيد المبكر)',
           'events': [
             {'time': '05:10 ص', 'type': 'مد (High)', 'height': '2.1 م', 'icon': Icons.arrow_upward},
             {'time': '11:30 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
@@ -332,6 +462,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الإثنين',
+          'status': 'جزر مستقر (0.9 متر)',
+          'wind': '12 عقدة - شمالية شرقية',
+          'wave': '1.3 متر (بحر معتدل)',
+          'moon': 'هلال متضائل (مضاء 60%)',
+          'fishing': 'صيد متوسط',
           'events': [
             {'time': '12:10 ص', 'type': 'جزر (Low)', 'height': '0.9 م', 'icon': Icons.arrow_downward},
             {'time': '06:00 ص', 'type': 'مد (High)', 'height': '2.0 م', 'icon': Icons.arrow_upward},
@@ -341,6 +476,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الثلاثاء',
+          'status': 'مد مستقر (2.1 متر)',
+          'wind': '14 عقدة - شمالية',
+          'wave': '1.5 متر (بحر معتدل)',
+          'moon': 'هلال متضائل (مضاء 45%)',
+          'fishing': 'حركة مياه معتدلة',
           'events': [
             {'time': '01:00 ص', 'type': 'جزر (Low)', 'height': '1.0 م', 'icon': Icons.arrow_downward},
             {'time': '06:50 ص', 'type': 'مد (High)', 'height': '1.9 م', 'icon': Icons.arrow_upward},
@@ -367,6 +507,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       'weekly': [
         {
           'day': 'اليوم (الأربعاء)',
+          'status': 'مد عالي (2.5 متر)',
+          'wind': '8 عقد - متغيرة الاتجاه',
+          'wave': '0.5 إلى 1.0 متر (بحر هادئ)',
+          'moon': 'بدر (مضاء 98%)',
+          'fishing': 'أيام حمل (ممتازة جداً لصيد الأسماك القاعية)',
           'events': [
             {'time': '05:00 ص', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
             {'time': '11:20 ص', 'type': 'مد (High)', 'height': '2.8 م', 'icon': Icons.arrow_upward},
@@ -376,6 +521,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'غداً (الخميس)',
+          'status': 'مد مستقر (2.9 متر)',
+          'wind': '6 عقد - شمالية غربية خفيفة',
+          'wave': '0.4 إلى 0.8 متر (بحر هادئ جداً)',
+          'moon': 'بدر تناقصي (مضاء 95%)',
+          'fishing': 'ممتازة جداً للصيد في الخلجان ومسندم',
           'events': [
             {'time': '05:50 ص', 'type': 'جزر (Low)', 'height': '0.3 م', 'icon': Icons.arrow_downward},
             {'time': '12:10 م', 'type': 'مد (High)', 'height': '2.9 م', 'icon': Icons.arrow_upward},
@@ -384,6 +534,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الجمعة',
+          'status': 'مد قادم (3.0 متر)',
+          'wind': '7 عقد - متغيرة',
+          'wave': '0.5 إلى 0.9 متر (بحر هادئ)',
+          'moon': 'أحدب متضائل (مضاء 90%)',
+          'fishing': 'أيام حمل قوية ومثالية للصيد',
           'events': [
             {'time': '12:45 ص', 'type': 'مد (High)', 'height': '2.8 م', 'icon': Icons.arrow_upward},
             {'time': '06:40 ص', 'type': 'جزر (Low)', 'height': '0.4 م', 'icon': Icons.arrow_downward},
@@ -393,6 +548,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'السبت',
+          'status': 'جزر قادم (0.5 متر)',
+          'wind': '9 عقد - شرقية خفيفة',
+          'wave': '0.6 إلى 1.0 متر (بحر خفيف)',
+          'moon': 'أحدب متضائل (مضاء 85%)',
+          'fishing': 'نشاط ممتاز للصيد البحري',
           'events': [
             {'time': '01:35 ص', 'type': 'مد (High)', 'height': '2.7 م', 'icon': Icons.arrow_upward},
             {'time': '07:30 ص', 'type': 'جزر (Low)', 'height': '0.5 م', 'icon': Icons.arrow_downward},
@@ -402,6 +562,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الأحد',
+          'status': 'مد مستقر (2.6 متر)',
+          'wind': '8 عقد - غربية',
+          'wave': '0.5 إلى 0.9 متر (بحر هادئ)',
+          'moon': 'تربيع أول (مضاء 75%)',
+          'fishing': 'أيام فساد (حركة مياه هادئة، ممتازة للجولات البحرية)',
           'events': [
             {'time': '02:25 ص', 'type': 'مد (High)', 'height': '2.6 م', 'icon': Icons.arrow_upward},
             {'time': '08:20 ص', 'type': 'جزر (Low)', 'height': '0.6 م', 'icon': Icons.arrow_downward},
@@ -411,6 +576,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الإثنين',
+          'status': 'جزر مستقر (0.7 متر)',
+          'wind': '7 عقد - متغيرة',
+          'wave': '0.6 متر (بحر هادئ)',
+          'moon': 'هلال متضائل (مضاء 60%)',
+          'fishing': 'صيد هادئ ومناسب',
           'events': [
             {'time': '03:15 ص', 'type': 'مد (High)', 'height': '2.5 م', 'icon': Icons.arrow_upward},
             {'time': '09:10 ص', 'type': 'جزر (Low)', 'height': '0.7 م', 'icon': Icons.arrow_downward},
@@ -420,6 +590,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
         },
         {
           'day': 'الثلاثاء',
+          'status': 'مد عالي (2.4 متر)',
+          'wind': '9 عقد - شمالية',
+          'wave': '0.7 متر (بحر هادئ)',
+          'moon': 'هلال متضائل (مضاء 45%)',
+          'fishing': 'حركة مياه جيدة',
           'events': [
             {'time': '04:05 ص', 'type': 'مد (High)', 'height': '2.4 م', 'icon': Icons.arrow_upward},
             {'time': '10:00 ص', 'type': 'جزر (Low)', 'height': '0.8 م', 'icon': Icons.arrow_downward},
@@ -469,7 +644,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
             const SizedBox(height: 10),
             _buildWeeklyEventsList(currentData['weekly']),
             const SizedBox(height: 30),
-            _buildFooterCopyright(), // تذييل الحقوق باسم المطور
+            _buildFooterCopyright(),
             const SizedBox(height: 20),
           ],
         ),
@@ -693,9 +868,21 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           elevation: 3,
           child: ExpansionTile(
             initiallyExpanded: dayData['day'].toString().contains('اليوم'),
-            title: Text(
-              dayData['day'].toString(),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF006699)),
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    dayData['day'].toString(),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF006699)),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.info_outline, color: Color(0xFF006699), size: 22),
+                  tooltip: 'عرض تفاصيل طقس وبحر هذا اليوم',
+                  onPressed: () => _showDayDetailsDialog(context, dayData),
+                ),
+              ],
             ),
             leading: const Icon(Icons.calendar_today, color: Color(0xFF006699)),
             children: Iterable.castFrom(dayData['events']).map((event) {
@@ -715,6 +902,72 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           ),
         );
       }).toList(),
+    );
+  }
+
+  void _showDayDetailsDialog(BuildContext context, Map<String, dynamic> dayData) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: Row(
+            children: [
+              const Icon(Icons.wb_sunny, color: Color(0xFF006699)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'تفاصيل: ${dayData['day']}',
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF006699)),
+                ),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _detailRow(Icons.water, 'الحالة:', dayData['status'] ?? 'غير متوفر'),
+                const Divider(),
+                _detailRow(Icons.air, 'الرياح:', dayData['wind'] ?? 'غير متوفر'),
+                const Divider(),
+                _detailRow(Icons.waves, 'الأمواج:', dayData['wave'] ?? 'غير متوفر'),
+                const Divider(),
+                _detailRow(Icons.nightlight_round, 'حالة القمر:', dayData['moon'] ?? 'غير متوفر'),
+                const Divider(),
+                _detailRow(Icons.phishing, 'تقييم الصيد:', dayData['fishing'] ?? 'غير متوفر'),
+              ],
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF006699),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('إغلاق', style: TextStyle(color: Colors.white)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _detailRow(IconData icon, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: const Color(0xFF006699)),
+          const SizedBox(width: 8),
+          Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+          const SizedBox(width: 6),
+          Expanded(child: Text(value, style: const TextStyle(fontSize: 13, color: Colors.black87))),
+        ],
+      ),
     );
   }
 
