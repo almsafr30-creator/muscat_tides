@@ -178,7 +178,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
   };
 
   // دالة جلب البيانات السحابية مباشرة من مستودع GitHub مع تجاوز التخزين المؤقت
- Future> fetchTidesData() async {
+ FutureBuilder>(
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     final url = Uri.parse('https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json?v=$timestamp');
 
