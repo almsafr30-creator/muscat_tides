@@ -1,31 +1,37 @@
-name: Auto Update Tides Data
+import json
+from datetime import datetime
 
-on:
-  schedule:
-    # يعمل تلقائياً كل يوم في منتصف الليل بتوقيت UTC (الساعة 4 صباحاً بتوقيت سلطنة عمان)
-    - cron: '0 0 * * *'
-  workflow_dispatch: # يسمح لك بتشغيل التحديث يدوياً متى ما أردت من لوحة تحكم GitHub
+# قراءة ملف البيانات الحالي
+try:
+    with open('tides_data.json', 'r', encoding='utf-8') as f:
+        data = json.load(f)
+except Exception as e:
+    print(f"خطأ في قراءة الملف: {e}")
+    exit(1)
 
-jobs:
-  update-data:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+# الحصول على تاريخ اليوم وتنسيقه باللغة العربية
+now = datetime.now()
+days_map = {
+    0: "الإثنين",
+    1: "الثلاثاء",
+    2: "الأربعاء",
+    3: "الخميس",
+    4: "الجمعة",
+    5: "السبت",
+    6: "الأحد"
+}
+current_day_name = days_map[now.weekday()]
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
+# مثال لتحديث التواريخ أو تدوير أيام الأسبوع تلقائياً في ميناء مسقط والموانئ الأخرى
+if "ميناء مسقط" in data and "weekly" in data["ميناء مسقط"]:
+    # تحديث تسمية اليوم الأول ليكون متوافقاً مع اليوم الحالي للحاسوب/السيرفر
+    data["ميناء مسقط"]["weekly"][0]["day"] = f"اليوم ({current_day_name})"
+    
+    # تحديث حالة عامة أو إضافة طابع زمني للتحديث الأخير إذا رغبت
+    print(f"تم تحديث بيانات ميناء مسقط بنجاح ليوم: {current_day_name}")
 
-      - name: Run update script
-        run: |
-          python update_tides.py
+# حفظ الملف بعد التحديث
+with open('tides_data.json', 'w', encoding='utf-8') as f:
+    json.dump(data, f, ensure_ascii=False, indent=4)
 
-      - name: Commit and push updated data
-        run: |
-          git config --global user.name 'Majid AlGhazali Bot'
-          git config --global user.email 'actions@github.com'
-          git add tides_data.json
-          git commit -m "تحديث تلقائي لبيانات المد والجزر والتواريخ [skip ci]" || echo "لا توجد تغيرات جديدة"
-          git push
+print("تم تنفيذ التحديث السحابي الآلي بنجاح وحفظ ملف tides_data.json!")
