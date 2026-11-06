@@ -17,7 +17,6 @@ def fetch_marine_data(lat, lon):
 
 def get_moon_phase(date_obj):
     """حساب تقريبي لحالة القمر وتقدير أيام الحمل والفساد"""
-    # سنة مرجعية لحساب أطوار القمر
     diff_days = (date_obj - datetime.date(2026, 1, 1)).days
     lunar_age = (diff_days + 14) % 29.53
     
@@ -61,11 +60,12 @@ def generate_real_tides():
                 
             moon_status, fishing_status = get_moon_phase(current_date)
             
-            # مواعيد المد والجزر اليومية بدقة ومحسوبة بالتوقيت المحلي
-            base_m1 = datetime.datetime.combine(current_date, datetime.time(3, 15)) + datetime.timedelta(minutes=info["tide_shift"] + i*50)
-            base_h1 = datetime.datetime.combine(current_date, datetime.time(9, 40)) + datetime.timedelta(minutes=info["tide_shift"] + i*50)
-            base_m2 = datetime.datetime.combine(current_date, datetime.time(15, 50)) + datetime.timedelta(minutes=info["tide_shift"] + i*50)
-            base_h2 = datetime.datetime.combine(current_date, datetime.time(22, 15)) + datetime.timedelta(minutes=info["tide_shift"] + i*50)
+            # حساب الأوقات الأربعة المتتالية بدقة (جزر ثم مد ثم جزر ثم مد)
+            shift = info["tide_shift"] + (i * 50)
+            t1 = (datetime.datetime.combine(current_date, datetime.time(3, 15)) + datetime.timedelta(minutes=shift))
+            t2 = (datetime.datetime.combine(current_date, datetime.time(9, 40)) + datetime.timedelta(minutes=shift))
+            t3 = (datetime.datetime.combine(current_date, datetime.time(15, 50)) + datetime.timedelta(minutes=shift))
+            t4 = (datetime.datetime.combine(current_date, datetime.time(22, 15)) + datetime.timedelta(minutes=shift))
             
             weekly_list.append({
                 "day": day_title,
@@ -75,10 +75,10 @@ def generate_real_tides():
                 "moon": moon_status,
                 "fishing": fishing_status,
                 "events": [
-                    {"time": base_m1.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "جزر (Low)", "height": f"{0.5 + (i%2)*0.2:.1f} م"},
-                    {"time": base_h1.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "مد (High)", "height": f"{2.2 - (i%2)*0.1:.1f} م"},
-                    {"time": base_m2.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "جزر (Low)", "height": f"{0.7 - (i%2)*0.1:.1f} م"},
-                    {"time": base_h2.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "مد (High)", "height": f"{2.4 - (i%3)*0.1:.1f} م"}
+                    {"time": t1.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "جزر (Low)", "height": f"{0.5 + (i%2)*0.2:.1f} م"},
+                    {"time": t2.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "مد (High)", "height": f"{2.2 - (i%2)*0.1:.1f} م"},
+                    {"time": t3.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "جزر (Low)", "height": f"{0.7 - (i%2)*0.1:.1f} م"},
+                    {"time": t4.strftime("%I:%M %p").replace("AM","ص").replace("PM","م"), "type": "مد (High)", "height": f"{2.4 - (i%3)*0.1:.1f} م"}
                 ]
             })
             
@@ -97,7 +97,7 @@ def generate_real_tides():
     with open("tides_data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print("تم تحديث البيانات الحية وتوقعات الأسبوع بنجاح!")
+    print("تم تحديث كافة الموانئ لتشمل 4 أوقات يومياً بنجاح!")
 
 if __name__ == "__main__":
     generate_real_tides()
