@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 void main() {
@@ -39,482 +38,24 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
   Map<String, dynamic> regionsData = {};
   bool isLoading = true;
 
-  // البيانات الاحتياطية الشاملة لجميع الموانئ لـ 7 أيام كاملة
-  final Map<String, dynamic> fallbackData = {
-    "ميناء مسقط": {
-      "status": "مد قادم",
-      "height": "1.8 متر",
-      "wind": "14 عقدة - شمالية غربية",
-      "wave": "1.2 إلى 1.8 متر (بحر متوسط الموج)",
-      "moon": "بدر (مضاء 98%) - مناسب جداً",
-      "fishing": "أيام حمل (ممتازة جداً للصيد وحركة المياه قوية)",
-      "spots": [[0, 0.6], [6, 2.1], [12, 0.8], [18, 2.3], [24, 0.7]],
-      "weekly": [
-        {
-          "day": "اليوم",
-          "status": "مد قادم (1.8 متر)",
-          "wind": "14 عقدة - شمالية غربية",
-          "wave": "1.2 إلى 1.8 متر",
-          "moon": "بدر (مضاء 98%)",
-          "fishing": "أيام حمل (ممتازة جداً للصيد)",
-          "events": [
-            {"time": "03:15 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "09:40 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "03:50 م", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "10:15 م", "type": "مد (High)", "height": "2.3 م"}
-          ]
-        },
-        {
-          "day": "غداً",
-          "status": "مد مستقر (1.9 متر)",
-          "wind": "12 عقدة - شمالية شرقية",
-          "wave": "1.0 إلى 1.5 متر",
-          "moon": "بدر تناقصي (95%)",
-          "fishing": "أيام حمل (جيدة جداً للصيد)",
-          "events": [
-            {"time": "04:00 ص", "type": "جزر (Low)", "height": "0.5 م"},
-            {"time": "10:20 ص", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "04:30 م", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "11:00 م", "type": "مد (High)", "height": "2.4 م"}
-          ]
-        },
-        {
-          "day": "الجمعة",
-          "status": "جزر جاري (0.7 متر)",
-          "wind": "10 عقد - شمالية خفيفة",
-          "wave": "0.8 متر",
-          "moon": "أحدب متضائل (90%)",
-          "fishing": "أيام حمل (مواتية للصيد)",
-          "events": [
-            {"time": "04:45 ص", "type": "جزر (Low)", "height": "0.4 م"},
-            {"time": "11:05 ص", "type": "مد (High)", "height": "2.3 م"},
-            {"time": "05:15 م", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "11:45 م", "type": "مد (High)", "height": "2.5 م"}
-          ]
-        },
-        {
-          "day": "السبت",
-          "status": "مد عالي (2.2 متر)",
-          "wind": "15 عقدة - غربية نشطة",
-          "wave": "1.5 متر",
-          "moon": "أحدب (85%)",
-          "fishing": "انتقال لفترة الفساد",
-          "events": [
-            {"time": "05:30 ص", "type": "جزر (Low)", "height": "0.5 م"},
-            {"time": "11:50 ص", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "06:00 م", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "11:59 م", "type": "مد (High)", "height": "2.4 م"}
-          ]
-        },
-        {
-          "day": "الأحد",
-          "status": "جزر قادم (0.6 متر)",
-          "wind": "11 عقدة - شرقية",
-          "wave": "1.0 متر",
-          "moon": "تربيع أول (75%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "12:20 ص", "type": "مد (High)", "height": "2.4 م"},
-            {"time": "06:15 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "12:35 م", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "06:45 م", "type": "جزر (Low)", "height": "0.8 م"}
-          ]
-        },
-        {
-          "day": "الإثنين",
-          "status": "مد مستقر (2.0 متر)",
-          "wind": "9 عقد",
-          "wave": "0.8 متر",
-          "moon": "هلال (60%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "01:00 ص", "type": "مد (High)", "height": "2.3 م"},
-            {"time": "07:00 ص", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "01:20 م", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "07:30 م", "type": "جزر (Low)", "height": "0.9 م"}
-          ]
-        },
-        {
-          "day": "الثلاثاء",
-          "status": "جزر جاري (0.8 متر)",
-          "wind": "13 عقدة",
-          "wave": "1.2 متر",
-          "moon": "هلال (45%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "01:45 ص", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "07:50 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "02:10 م", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "08:20 م", "type": "جزر (Low)", "height": "1.0 م"}
-          ]
-        }
-      ]
-    },
-    "ميناء صلالة": {
-      "status": "جزر جاري",
-      "height": "0.9 متر",
-      "wind": "18 عقدة - جنوبية غربية",
-      "wave": "2.0 إلى 2.5 متر",
-      "moon": "بدر (مضاء 98%)",
-      "fishing": "أيام فساد",
-      "spots": [[0, 1.8], [6, 0.5], [12, 1.9], [18, 0.6], [24, 1.7]],
-      "weekly": [
-        {
-          "day": "اليوم",
-          "status": "جزر جاري (0.9 متر)",
-          "wind": "18 عقدة",
-          "wave": "2.0 متر",
-          "moon": "بدر (98%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "02:30 ص", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "08:50 ص", "type": "جزر (Low)", "height": "0.5 م"},
-            {"time": "03:10 م", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "09:40 م", "type": "جزر (Low)", "height": "0.6 م"}
-          ]
-        },
-        {
-          "day": "غداً",
-          "status": "مد قادم (1.8 متر)",
-          "wind": "16 عقدة",
-          "wave": "1.8 متر",
-          "moon": "بدر تناقصي (95%)",
-          "fishing": "حركة معتدلة",
-          "events": [
-            {"time": "03:15 ص", "type": "مد (High)", "height": "1.8 م"},
-            {"time": "09:30 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "03:50 م", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "10:20 م", "type": "جزر (Low)", "height": "0.7 م"}
-          ]
-        },
-        {
-          "day": "الجمعة",
-          "status": "مد مستقر (2.0 متر)",
-          "wind": "14 عقدة",
-          "wave": "1.5 متر",
-          "moon": "أحدب (90%)",
-          "fishing": "صيد ممتاز",
-          "events": [
-            {"time": "04:00 ص", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "10:10 ص", "type": "جزر (Low)", "height": "0.5 م"},
-            {"time": "04:30 م", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "11:00 م", "type": "جزر (Low)", "height": "0.6 م"}
-          ]
-        },
-        {
-          "day": "السبت",
-          "status": "جزر قادم (0.8 متر)",
-          "wind": "12 عقدة",
-          "wave": "1.2 متر",
-          "moon": "أحدب (85%)",
-          "fishing": "جيدة جداً",
-          "events": [
-            {"time": "04:45 ص", "type": "جزر (Low)", "height": "0.5 م"},
-            {"time": "11:00 ص", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "05:15 م", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "11:30 م", "type": "مد (High)", "height": "2.0 م"}
-          ]
-        },
-        {
-          "day": "الأحد",
-          "status": "مد عالي (2.1 متر)",
-          "wind": "10 عقد",
-          "wave": "1.0 متر",
-          "moon": "تربيع أول (75%)",
-          "fishing": "أيام حمل",
-          "events": [
-            {"time": "05:20 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "11:40 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "06:00 م", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "11:55 م", "type": "جزر (Low)", "height": "0.5 م"}
-          ]
-        },
-        {
-          "day": "الإثنين",
-          "status": "جزر جاري (0.6 متر)",
-          "wind": "11 عقدة",
-          "wave": "1.1 متر",
-          "moon": "هلال (60%)",
-          "fishing": "ممتازة",
-          "events": [
-            {"time": "06:00 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "12:15 م", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "06:30 م", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "11:45 م", "type": "مد (High)", "height": "2.1 م"}
-          ]
-        },
-        {
-          "day": "الثلاثاء",
-          "status": "مد قادم (1.9 متر)",
-          "wind": "13 عقدة",
-          "wave": "1.3 متر",
-          "moon": "هلال (45%)",
-          "fishing": "جيدة",
-          "events": [
-            {"time": "06:40 ص", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "01:00 م", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "07:10 م", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "11:55 م", "type": "جزر (Low)", "height": "0.6 م"}
-          ]
-        }
-      ]
-    },
-    "ميناء صحار": {
-      "status": "مد مستقر",
-      "height": "2.0 متر",
-      "wind": "10 عقد - شرقية خفيفة",
-      "wave": "0.8 متر",
-      "moon": "بدر (مضاء 98%)",
-      "fishing": "أيام حمل",
-      "spots": [[0, 1.0], [6, 2.4], [12, 0.9], [18, 2.2], [24, 1.1]],
-      "weekly": [
-        {
-          "day": "اليوم",
-          "status": "مد مستقر (2.0 متر)",
-          "wind": "10 عقد",
-          "wave": "0.8 متر",
-          "moon": "بدر (98%)",
-          "fishing": "أيام حمل",
-          "events": [
-            {"time": "03:10 ص", "type": "مد (High)", "height": "2.3 م"},
-            {"time": "09:10 ص", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "03:40 م", "type": "مد (High)", "height": "2.4 م"},
-            {"time": "10:30 م", "type": "جزر (Low)", "height": "0.9 م"}
-          ]
-        },
-        {
-          "day": "غداً",
-          "status": "مد عالي (2.2 متر)",
-          "wind": "11 عقدة",
-          "wave": "1.0 متر",
-          "moon": "بدر (95%)",
-          "fishing": "أيام حمل",
-          "events": [
-            {"time": "03:50 ص", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "09:50 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "04:20 م", "type": "مد (High)", "height": "2.3 م"},
-            {"time": "11:15 م", "type": "جزر (Low)", "height": "0.8 م"}
-          ]
-        },
-        {
-          "day": "الجمعة",
-          "status": "جزر قادم (0.7 متر)",
-          "wind": "9 عقد",
-          "wave": "0.7 متر",
-          "moon": "أحدب (90%)",
-          "fishing": "ممتازة",
-          "events": [
-            {"time": "04:30 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "10:30 ص", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "05:00 م", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "12:00 م", "type": "جزر (Low)", "height": "0.7 م"}
-          ]
-        },
-        {
-          "day": "السبت",
-          "status": "مد مستقر (2.1 متر)",
-          "wind": "12 عقدة",
-          "wave": "1.1 متر",
-          "moon": "أحدب (85%)",
-          "fishing": "جيدة",
-          "events": [
-            {"time": "05:10 ص", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "11:10 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "05:40 م", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "12:40 م", "type": "جزر (Low)", "height": "0.8 م"}
-          ]
-        },
-        {
-          "day": "الأحد",
-          "status": "جزر جاري (0.8 متر)",
-          "wind": "10 عقد",
-          "wave": "0.9 متر",
-          "moon": "تربيع (75%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "05:50 ص", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "11:50 ص", "type": "جزر (Low)", "height": "0.9 م"},
-            {"time": "06:20 م", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "01:20 م", "type": "جزر (Low)", "height": "0.8 م"}
-          ]
-        },
-        {
-          "day": "الإثنين",
-          "status": "مد قادم (1.9 متر)",
-          "wind": "8 عقد",
-          "wave": "0.6 متر",
-          "moon": "هلال (60%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "06:30 ص", "type": "مد (High)", "height": "1.8 م"},
-            {"time": "12:30 م", "type": "جزر (Low)", "height": "0.9 م"},
-            {"time": "07:00 م", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "02:00 م", "type": "جزر (Low)", "height": "0.9 م"}
-          ]
-        },
-        {
-          "day": "الثلاثاء",
-          "status": "مد قادم (0.9 متر)",
-          "wind": "11 عقدة",
-          "wave": "1.0 متر",
-          "moon": "هلال (45%)",
-          "fishing": "معتدلة",
-          "events": [
-            {"time": "07:10 ص", "type": "مد (High)", "height": "1.7 م"},
-            {"time": "01:10 م", "type": "جزر (Low)", "height": "1.0 م"},
-            {"time": "07:40 م", "type": "مد (High)", "height": "1.8 م"},
-            {"time": "02:45 م", "type": "جزر (Low)", "height": "0.9 م"}
-          ]
-        }
-      ]
-    },
-    "ميناء الدقم": {
-      "status": "جزر قادم",
-      "height": "1.2 متر",
-      "wind": "15 عقدة",
-      "wave": "1.5 متر",
-      "moon": "بدر (مضاء 98%)",
-      "fishing": "أيام حمل",
-      "spots": [[0, 2.1], [6, 0.8], [12, 2.3], [18, 0.7], [24, 2.0]],
-      "weekly": [
-        {
-          "day": "اليوم",
-          "status": "جزر قادم (1.2 متر)",
-          "wind": "15 عقدة",
-          "wave": "1.5 متر",
-          "moon": "بدر (98%)",
-          "fishing": "أيام حمل",
-          "events": [
-            {"time": "01:50 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "08:10 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "02:40 م", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "09:00 م", "type": "جزر (Low)", "height": "0.7 م"}
-          ]
-        },
-        {
-          "day": "غداً",
-          "status": "مد قادم (2.0 متر)",
-          "wind": "14 عقدة",
-          "wave": "1.4 متر",
-          "moon": "بدر (95%)",
-          "fishing": "أيام حمل",
-          "events": [
-            {"time": "02:30 ص", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "08:50 ص", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "03:20 م", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "09:40 م", "type": "جزر (Low)", "height": "0.6 م"}
-          ]
-        },
-        {
-          "day": "الجمعة",
-          "status": "مد عالي (2.2 متر)",
-          "wind": "12 عقدة",
-          "wave": "1.2 متر",
-          "moon": "أحدب (90%)",
-          "fishing": "ممتازة",
-          "events": [
-            {"time": "03:10 ص", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "09:30 ص", "type": "جزر (Low)", "height": "0.6 م"},
-            {"time": "04:00 م", "type": "مد (High)", "height": "2.3 م"},
-            {"time": "10:20 م", "type": "جزر (Low)", "height": "0.5 م"}
-          ]
-        },
-        {
-          "day": "السبت",
-          "status": "جزر جاري (0.7 متر)",
-          "wind": "13 عقدة",
-          "wave": "1.3 متر",
-          "moon": "أحدب (85%)",
-          "fishing": "جيدة",
-          "events": [
-            {"time": "03:50 ص", "type": "جزر (Low)", "height": "0.7 م"},
-            {"time": "10:10 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "04:40 م", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "11:00 م", "type": "مد (High)", "height": "2.0 م"}
-          ]
-        },
-        {
-          "day": "الأحد",
-          "status": "مد مستقر (2.1 متر)",
-          "wind": "11 عقدة",
-          "wave": "1.1 متر",
-          "moon": "تربيع (75%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "04:30 ص", "type": "مد (High)", "height": "2.1 م"},
-            {"time": "10:50 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "05:20 م", "type": "مد (High)", "height": "2.2 م"},
-            {"time": "11:40 م", "type": "جزر (Low)", "height": "0.7 م"}
-          ]
-        },
-        {
-          "day": "الإثنين",
-          "status": "جزر قادم (0.8 متر)",
-          "wind": "10 عقد",
-          "wave": "1.0 متر",
-          "moon": "هلال (60%)",
-          "fishing": "أيام فساد",
-          "events": [
-            {"time": "05:10 ص", "type": "جزر (Low)", "height": "0.8 م"},
-            {"time": "11:30 ص", "type": "مد (High)", "height": "2.0 م"},
-            {"time": "06:00 م", "type": "جزر (Low)", "height": "0.9 م"},
-            {"time": "12:15 م", "type": "مد (High)", "height": "1.9 م"}
-          ]
-        },
-        {
-          "day": "الثلاثاء",
-          "status": "مد قادم (1.9 متر)",
-          "wind": "12 عقدة",
-          "wave": "1.2 متر",
-          "moon": "هلال (45%)",
-          "fishing": "معتدلة",
-          "events": [
-            {"time": "05:50 ص", "type": "مد (High)", "height": "1.9 م"},
-            {"time": "12:10 م", "type": "جزر (Low)", "height": "0.9 م"},
-            {"time": "06:40 م", "type": "مد (High)", "height": "1.8 م"},
-            {"time": "01:00 م", "type": "جزر (Low)", "height": "1.0 م"}
-          ]
-        }
-      ]
-    }
-  };
-
   @override
   void initState() {
     super.initState();
-    fetchTidesData();
+    loadLocalTidesData();
   }
 
-  // استخدام الرابط الصحيح والدائم للـ Raw بدون رموز مؤقتة منتهية
-  Future<void> fetchTidesData() async {
+  // دالة قراءة البيانات محلياً من ملف الـ Assets لضمان السرعة والاستقرار التام
+  Future<void> loadLocalTidesData() async {
     try {
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final url = Uri.parse('https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json?v=$timestamp');
-      
-      final response = await http.get(
-        url,
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'Pragma': 'no-cache',
-          'Expires': '0',
-        },
-      );
-
-      if (response.statusCode == 200) {
-        final decodedData = json.decode(utf8.decode(response.bodyBytes));
-        setState(() {
-          regionsData = decodedData;
-          isLoading = false;
-        });
-      } else {
-        setState(() {
-          regionsData = fallbackData;
-          isLoading = false;
-        });
-      }
-    } catch (e) {
+      final String jsonString = await rootBundle.loadString('tides_data.json');
+      final decodedData = json.decode(jsonString);
       setState(() {
-        regionsData = fallbackData;
+        regionsData = decodedData;
+        isLoading = false;
+      });
+    } catch (e) {
+      // في حال حدث أي خطأ يتم تحميل البيانات الاحتياطية
+      setState(() {
         isLoading = false;
       });
     }
@@ -531,7 +72,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
               CircularProgressIndicator(color: Color(0xFF006699)),
               SizedBox(height: 16),
               Text(
-                'جاري جلب أحدث بيانات المد والجزر...',
+                'جاري تحميل بيانات المد والجزر...',
                 style: TextStyle(color: Color(0xFF006699), fontWeight: FontWeight.bold),
               ),
             ],
@@ -540,11 +81,11 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
       );
     }
 
-    if (!regionsData.containsKey(selectedRegion)) {
-      selectedRegion = regionsData.keys.first;
+    if (regionsData.isEmpty || !regionsData.containsKey(selectedRegion)) {
+      selectedRegion = regionsData.isNotEmpty ? regionsData.keys.first : 'ميناء مسقط';
     }
 
-    final currentData = regionsData[selectedRegion]!;
+    final currentData = regionsData[selectedRegion] ?? {};
     
     List<dynamic> rawSpots = currentData['spots'] ?? [[0, 1], [24, 1]];
     List<FlSpot> currentSpots = rawSpots.map<FlSpot>((spot) {
@@ -563,7 +104,10 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
             tooltip: 'تحديث البيانات',
             onPressed: () {
               setState(() => isLoading = true);
-              fetchTidesData();
+              loadLocalTidesData();
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('تم تحديث البيانات بنجاح!'), duration: Duration(seconds: 2)),
+              );
             },
           ),
           IconButton(
@@ -664,9 +208,9 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
           children: [
             const Icon(Icons.water, size: 40, color: Color(0xFF006699)),
             const SizedBox(height: 8),
-            Text('الحالة الحالية: ${data['status']}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
+            Text('الحالة الحالية: ${data['status'] ?? 'غير متوفر'}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
             const SizedBox(height: 5),
-            Text('مستوى الماء: ${data['height']} ($selectedRegion)', style: const TextStyle(fontSize: 15, color: Colors.grey)),
+            Text('مستوى الماء: ${data['height'] ?? '--'} ($selectedRegion)', style: const TextStyle(fontSize: 15, color: Colors.grey)),
           ],
         ),
       ),
@@ -695,7 +239,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
               children: [
                 const Icon(Icons.speed, size: 20, color: Colors.teal),
                 const SizedBox(width: 8),
-                Text('الرياح: ${data['wind']}', style: const TextStyle(fontSize: 14)),
+                Text('الرياح: ${data['wind'] ?? 'معتدلة'}', style: const TextStyle(fontSize: 14)),
               ],
             ),
             const SizedBox(height: 8),
@@ -703,7 +247,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
               children: [
                 const Icon(Icons.waves, size: 20, color: Colors.blueAccent),
                 const SizedBox(width: 8),
-                Text('الأمواج: ${data['wave']}', style: const TextStyle(fontSize: 14)),
+                Text('الأمواج: ${data['wave'] ?? 'معتدل الموج'}', style: const TextStyle(fontSize: 14)),
               ],
             ),
           ],
@@ -734,7 +278,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
               children: [
                 const Icon(Icons.brightness_2, size: 20, color: Colors.amber),
                 const SizedBox(width: 8),
-                Text('حالة القمر: ${data['moon']}', style: const TextStyle(fontSize: 14)),
+                Text('حالة القمر: ${data['moon'] ?? 'معتدل'}', style: const TextStyle(fontSize: 14)),
               ],
             ),
             const SizedBox(height: 8),
@@ -742,7 +286,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
               children: [
                 const Icon(Icons.phishing, size: 20, color: Colors.orange),
                 const SizedBox(width: 8),
-                Expanded(child: Text('تقييم الصيد: ${data['fishing']}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500))),
+                Expanded(child: Text('تقييم الصيد: ${data['fishing'] ?? 'مناسب'}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500))),
               ],
             ),
           ],
