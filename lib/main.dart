@@ -49,8 +49,8 @@ class _TidesHomePageState extends State<TidesHomePage> {
     }
   };
 
-  // دالة جلب بيانات المد والجزر من السحابة مع منع التخزين المؤقت
-  Future> fetchTidesData() async {
+  // دالة جلب بيانات المد والجزر مبسطة بدون أنواع معقدة
+  Future fetchTidesData() async {
     try {
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final url = Uri.parse('https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json?v=$timestamp');
@@ -72,14 +72,14 @@ class _TidesHomePageState extends State<TidesHomePage> {
         title: const Text('ميناء مسقط ومواعيد المد والجزر'),
         backgroundColor: const Color(0xFF0F2C59),
       ),
-      body: FutureBuilder>(
+      body: FutureBuilder(
         future: fetchTidesData(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
           
-          final dataMap = snapshot.data ?? fallbackData;
+          final dataMap = (snapshot.data ?? fallbackData) as Map<String, dynamic>;
           final currentPortData = dataMap[selectedPort] ?? fallbackData["ميناء مسقط"];
 
           return Column(
