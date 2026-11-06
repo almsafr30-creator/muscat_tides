@@ -2,8 +2,11 @@ name: Daily Tides Auto Update
 
 on:
   schedule:
-    - cron: '0 0 * * *' # يتم التشغيل تلقائياً كل يوم في منتصف الليل (توقيت UTC)
-  workflow_dispatch:     # يتيح لك تشغيله يدوياً متى ما أردت من غيت هب
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update-data:
@@ -17,12 +20,9 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Run update script or fetch fresh data
-        run: |
-          echo "Updating tides data..."
-          # يمكنك وضع أوامر بايثون هنا لتوليد أو جلب البيانات وتحديث tides_data.json
-          # مثال: python update_script.py
-          
+      - name: Run update script
+        run: python update_tides.py
+
       - name: Commit and push if changed
         uses: stefanzweifel/git-auto-commit-action@v4
         with:
