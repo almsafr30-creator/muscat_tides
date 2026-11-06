@@ -39,7 +39,7 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
   Map<String, dynamic> regionsData = {};
   bool isLoading = true;
 
-  // البيانات الاحتياطية المحدثة بـ 4 أوقات لجميع الموانئ الأربعة
+  // البيانات الاحتياطية الشاملة لجميع الموانئ لـ 7 أيام كاملة
   final Map<String, dynamic> fallbackData = {
     "ميناء مسقط": {
       "status": "مد قادم",
@@ -485,11 +485,20 @@ class _TideHomeScreenState extends State<TideHomeScreen> {
     fetchTidesData();
   }
 
+  // دالة الاتصال المحدثة مع ترويسات منع التخزين المؤقت تماماً
   Future<void> fetchTidesData() async {
     try {
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final url = Uri.parse('https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json?v=$timestamp');
-      final response = await http.get(url);
+      
+      final response = await http.get(
+        url,
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+        },
+      );
 
       if (response.statusCode == 200) {
         final decodedData = json.decode(utf8.decode(response.bodyBytes));
