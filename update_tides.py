@@ -89,11 +89,11 @@ def generate_real_tides():
             "weekly": weekly_list
         }
 
-    # التعديل هنا: حفظ الملف مباشرة داخل مجلد الـ assets ليقرأه التطبيق محلياً
-    with open("assets/tides_data.json", "w", encoding="utf-8") as f:
+    # حفظ الملف في الجذر الرئيسي للمشروع ليتطابق مع إعدادات pubspec.yaml
+    with open("tides_data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print("تم تحديث وحفظ بيانات الموانئ داخل مجلد assets بنجاح!")
+    print("تم تحديث وحفظ بيانات الموانئ في الجذر الرئيسي بنجاح!")
 
 if __name__ == "__main__":
     generate_real_tides()
