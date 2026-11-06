@@ -19,7 +19,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  
-  # تعريف ملف البيانات محلياً داخل أصول التطبيق لضمان السرعة والاستقرار
+
   assets:
     - tides_data.json
