@@ -47,7 +47,6 @@ def generate_real_tides():
             day_name = days_ar[current_date.weekday()]
             date_str = current_date.strftime('%d/%m')
             
-            # تنسيق احترافي يمنع التكرار ويضع اسم اليوم بوضوح مع التاريخ
             if i == 0:
                 day_title = f"اليوم: {day_name} ({date_str})"
             elif i == 1:
@@ -90,10 +89,11 @@ def generate_real_tides():
             "weekly": weekly_list
         }
 
-    with open("tides_data.json", "w", encoding="utf-8") as f:
+    # التعديل هنا: حفظ الملف مباشرة داخل مجلد الـ assets ليقرأه التطبيق محلياً
+    with open("assets/tides_data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print("تم تحديث تنسيق الأيام والتواريخ بنجاح!")
+    print("تم تحديث وحفظ بيانات الموانئ داخل مجلد assets بنجاح!")
 
 if __name__ == "__main__":
     generate_real_tides()
