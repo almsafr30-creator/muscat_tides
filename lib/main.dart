@@ -2,14 +2,49 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-// ملاحظة: تأكد من وضع هذه المتغيرات داخل كلاس _TidesHomePageState لديك
+void main() {
+  runApp(const MuscatTidesApp());
+}
+
+class MuscatTidesApp extends StatelessWidget {
+  const MuscatTidesApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'ميناء مسقط ومواعيد المد والجزر',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const TidesHomePage(),
+    );
+  }
+}
+
+class TidesHomePage extends StatefulWidget {
+  const TidesHomePage({super.key});
+
+  @override
+  State<TidesHomePage> createState() => _TidesHomePageState();
+}
+
 class _TidesHomePageState extends State<TidesHomePage> {
   String selectedPort = "ميناء مسقط";
-  List<String> ports = ["ميناء مسقط", "ميناء صلالة", "ميناء الدقم", "ميناء صحار"]; // أو الموانئ المعتمدة لديك
+  final List<String> ports = ["ميناء مسقط", "ميناء صلالة", "ميناء الدقم", "ميناء صحار"];
 
-  // بيانات افتراضية احتياطية (Fallback) في حال عدم اتصال الإنترنت
+  // بيانات افتراضية احتياطية (Fallback)
   final Map<String, dynamic> fallbackData = {
     "ميناء مسقط": {
+      "tides": []
+    },
+    "ميناء صلالة": {
+      "tides": []
+    },
+    "ميناء الدقم": {
+      "tides": []
+    },
+    "ميناء صحار": {
       "tides": []
     }
   };
@@ -84,10 +119,10 @@ class _TidesHomePageState extends State<TidesHomePage> {
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0F2C59)),
                 ),
               ),
-              // باقي محتوى الصفحة لعرض بيانات المد والجزر
+              // محتوى الصفحة
               Expanded(
                 child: Center(
-                  child: Text("البيانات جاهزة للعرض للميناء: $selectedPort"),
+                  child: Text("البيانات جاهزة للعرض للميناء: $selectedPort\nعدد المد والجزر المسجل: ${currentPortData['tides']?.length ?? 0}"),
                 ),
               ),
             ],
@@ -96,12 +131,4 @@ class _TidesHomePageState extends State<TidesHomePage> {
       ),
     );
   }
-}
-
-// تعريف وهمي لـ TidesHomePage إن لم يكن موجوداً عندك بهذا الاسم تماماً
-class TidesHomePage extends StatefulWidget {
-  const TidesHomePage({super.key});
-
-  @override
-  State<TidesHomePage> createState() => _TidesHomePageState();
 }
