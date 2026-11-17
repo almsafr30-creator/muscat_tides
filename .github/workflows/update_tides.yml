@@ -3,11 +3,13 @@ name: Daily Tides Auto Update
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * *'  # يعمل يومياً في منتصف الليل
+    - cron: '0 0 * * *'
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # إعطاء صلاحية الكتابة مباشرة داخل الوظيفة
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
