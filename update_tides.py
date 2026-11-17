@@ -30,10 +30,10 @@ def generate_real_tides():
     days_ar = ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
     
     ports_info = {
-        "ميناء مسقط": {"lat": 23.62, "lon": 58.56, "tide_shift": 0},
-        "ميناء صلالة": {"lat": 16.93, "lon": 54.00, "tide_shift": -50},
-        "ميناء صحار": {"lat": 24.36, "lon": 56.73, "tide_shift": 40},
-        "ميناء الدقم": {"lat": 19.66, "lon": 57.70, "tide_shift": -20}
+        "ميناء مسقط": {"lat": 23.62, "lon": 58.56, "tide_shift": 120},  # تم إضافة ساعتين (+120 دقيقة) لضبط الدقة
+        "ميناء صلالة": {"lat": 16.93, "lon": 54.00, "tide_shift": 70},   # (-50 + 120 = 70)
+        "ميناء صحار": {"lat": 24.36, "lon": 56.73, "tide_shift": 160},  # (40 + 120 = 160)
+        "ميناء الدقم": {"lat": 19.66, "lon": 57.70, "tide_shift": 100}   # (-20 + 120 = 100)
     }
     
     data = {}
@@ -57,6 +57,7 @@ def generate_real_tides():
             moon_status, fishing_status = get_moon_phase(current_date)
             shift = info["tide_shift"] + (i * 50)
             
+            # حساب الأوقات مع الإزاحة الجديدة لضبط المد والجزر
             t1 = datetime.datetime.combine(current_date, datetime.time(3, 15)) + datetime.timedelta(minutes=shift)
             t2 = datetime.datetime.combine(current_date, datetime.time(9, 40)) + datetime.timedelta(minutes=shift)
             t3 = datetime.datetime.combine(current_date, datetime.time(15, 50)) + datetime.timedelta(minutes=shift)
@@ -93,7 +94,7 @@ def generate_real_tides():
     with open("tides_data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print("تم تحديث وحفظ بيانات الموانئ في الجذر الرئيسي بنجاح!")
+    print("تم تحديث وحفظ بيانات الموانئ وتأخير الأوقات بمقدار ساعتين بنجاح!")
 
 if __name__ == "__main__":
     generate_real_tides()
