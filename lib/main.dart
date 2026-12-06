@@ -1,9 +1,14 @@
-import 'package:flutter/material.dart';
-import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/services.dart';
 import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:http/http.dart' as http;
+import 'package:fl_chart/fl_chart.dart';
+
+const String kGitHubTidesUrl =
+    'https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MuscatTidesApp());
 }
 
@@ -13,497 +18,309 @@ class MuscatTidesApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'مواعيد المد والجزر - سلطنة عمان',
+      title: 'مواقيت المد والجزر',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primaryColor: const Color(0xFF006699),
-        scaffoldBackgroundColor: const Color(0xFFF4F7F9),
-        fontFamily: 'Roboto',
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0A4D68)),
+        useMaterial3: true,
       ),
-      home: const TideHomeScreen(),
+      home: const TidesHomePage(),
     );
   }
 }
 
-class TideHomeScreen extends StatefulWidget {
-  const TideHomeScreen({super.key});
+class TidesHomePage extends StatefulWidget {
+  const TidesHomePage({super.key});
 
   @override
-  State<TideHomeScreen> createState() => _TideHomeScreenState();
+  State<TidesHomePage> createState() => _TidesHomePageState();
 }
 
-class _TideHomeScreenState extends State<TideHomeScreen> {
-  String selectedRegion = 'ميناء مسقط';
-  String? favoriteRegion = 'ميناء مسقط';
-  Map<String, dynamic> regionsData = {};
-  bool isLoading = true;
+class _TidesHomePageState extends State<TidesHomePage> {
+  Map<String, dynamic> _tidesData = {};
+  List<String> _ports = [];
+  String _selectedPort = '';
+  bool _isLoading = true;
+  bool _isOnlineData = false;
+  String _sourceLabel = 'جاري تحميل البيانات...';
 
   @override
   void initState() {
     super.initState();
-    loadLocalTidesData();
+    _loadTidesData();
   }
 
-  // دالة قراءة البيانات محلياً من ملف الـ Assets لضمان السرعة والاستقرار التام
-  Future<void> loadLocalTidesData() async {
+  Future<void> _loadTidesData() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    Map<String, dynamic>? loadedData;
+    bool fromNetwork = false;
+
+    // 1. محاولة الجلب المباشر من GitHub مع منع التخزين المؤقت
     try {
-      final String jsonString = await rootBundle.loadString('tides_data.json');
-      final decodedData = json.decode(jsonString);
+      final cacheBuster = DateTime.now().millisecondsSinceEpoch;
+      final uri = Uri.parse('$kGitHubTidesUrl?t=$cacheBuster');
+      final response = await http
+          .get(uri, headers: {'Cache-Control': 'no-cache'})
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        final decoded = json.decode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> && decoded.isNotEmpty) {
+          loadedData = decoded;
+          fromNetwork = true;
+        }
+      }
+    } catch (_) {
+      // في حال عدم توفر الإنترنت أو بطء الشبكة ننتقل للنسخة المحلية
+    }
+
+    // 2. الرجوع إلى النسخة المحلية الاحتياطية في assets إذا لم ينجح الجلب المباشر
+    if (loadedData == null) {
+      try {
+        final localJsonStr = await rootBundle.loadString('tides_data.json');
+        final decoded = json.decode(localJsonStr);
+        if (decoded is Map<String, dynamic>) {
+          loadedData = decoded;
+          fromNetwork = false;
+        }
+      } catch (e) {
+        debugPrint('خطأ في قراءة النسخة المحلية: $e');
+      }
+    }
+
+    if (!mounted) return;
+
+    if (loadedData != null && loadedData.isNotEmpty) {
+      final portList = loadedData.keys.toList();
+      final nextPort =
+          portList.contains(_selectedPort) ? _selectedPort : portList.first;
+
       setState(() {
-        regionsData = decodedData;
-        isLoading = false;
+        _tidesData = loadedData!;
+        _ports = portList;
+        _selectedPort = nextPort;
+        _isOnlineData = fromNetwork;
+        _sourceLabel = fromNetwork
+            ? 'محدث تلقائياً من GitHub'
+            : 'النسخة المحلية الاحتياطية (بدون إنترنت)';
+        _isLoading = false;
       });
-    } catch (e) {
-      // في حال حدث أي خطأ يتم تحميل البيانات الاحتياطية
+    } else {
       setState(() {
-        isLoading = false;
+        _sourceLabel = 'تعذر تحميل بيانات المد والجزر';
+        _isLoading = false;
       });
     }
+  }
+
+  List<FlSpot> _parseSpots(dynamic rawSpots) {
+    if (rawSpots is! List) return [];
+    final spots = <FlSpot>[];
+    for (final item in rawSpots) {
+      if (item is List && item.length >= 2) {
+        final x = double.tryParse(item[0].toString());
+        final y = double.tryParse(item[1].toString());
+        if (x != null && y != null) {
+          spots.add(FlSpot(x, y));
+        }
+      }
+    }
+    return spots;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (isLoading) {
-      return Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              CircularProgressIndicator(color: Color(0xFF006699)),
-              SizedBox(height: 16),
-              Text(
-                'جاري تحميل بيانات المد والجزر...',
-                style: TextStyle(color: Color(0xFF006699), fontWeight: FontWeight.bold),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
+    final portData = (_tidesData[_selectedPort] is Map<String, dynamic>)
+        ? _tidesData[_selectedPort] as Map<String, dynamic>
+        : <String, dynamic>{};
 
-    if (regionsData.isEmpty || !regionsData.containsKey(selectedRegion)) {
-      selectedRegion = regionsData.isNotEmpty ? regionsData.keys.first : 'ميناء مسقط';
-    }
+    final weeklyList = (portData['weekly'] is List)
+        ? (portData['weekly'] as List)
+        : const [];
 
-    final currentData = regionsData[selectedRegion] ?? {};
-    
-    List<dynamic> rawSpots = currentData['spots'] ?? [[0, 1], [24, 1]];
-    List<FlSpot> currentSpots = rawSpots.map<FlSpot>((spot) {
-      return FlSpot((spot[0] as num).toDouble(), (spot[1] as num).toDouble());
-    }).toList();
+    final spots = _parseSpots(portData['spots']);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('مواعيد المد والجزر - سلطنة عمان', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF006699),
-        elevation: 0,
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: 'تحديث البيانات',
-            onPressed: () {
-              setState(() => isLoading = true);
-              loadLocalTidesData();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('تم تحديث البيانات بنجاح!'), duration: Duration(seconds: 2)),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.share),
-            tooltip: 'مشاركة عبر الواتساب',
-            onPressed: () => _shareToWhatsApp(currentData),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildRegionSelectorCard(),
-            const SizedBox(height: 15),
-            _buildStatusCard(currentData),
-            const SizedBox(height: 15),
-            _buildWeatherAndSeaCard(currentData),
-            const SizedBox(height: 15),
-            _buildMoonAndFishingCard(currentData),
-            const SizedBox(height: 20),
-            _buildChartCard(currentSpots),
-            const SizedBox(height: 20),
-            _buildWeeklyForecastHeader(),
-            const SizedBox(height: 10),
-            _buildWeeklyEventsList(currentData['weekly'] ?? []),
-            const SizedBox(height: 30),
-            _buildFooterCopyright(),
-            const SizedBox(height: 20),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRegionSelectorCard() {
-    bool isFavorite = favoriteRegion == selectedRegion;
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      elevation: 4,
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        child: Row(
-          children: [
-            const Icon(Icons.location_on, color: Color(0xFF006699)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: DropdownButton<String>(
-                value: selectedRegion,
-                isExpanded: true,
-                underline: const SizedBox(),
-                items: regionsData.keys.map((region) {
-                  return DropdownMenuItem<String>(
-                    value: region,
-                    child: Text(region, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF006699))),
-                  );
-                }).toList(),
-                onChanged: (newValue) {
-                  if (newValue != null) {
-                    setState(() {
-                      selectedRegion = newValue;
-                    });
-                  }
-                },
-              ),
-            ),
-            IconButton(
-              icon: Icon(
-                isFavorite ? Icons.star : Icons.star_border,
-                color: isFavorite ? Colors.amber : Colors.grey,
-              ),
-              tooltip: 'تعيين كموقع مفضل',
-              onPressed: () {
-                setState(() {
-                  favoriteRegion = selectedRegion;
-                });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('تم تعيين $selectedRegion كموقعك المفضل!')),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatusCard(Map<String, dynamic> data) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      elevation: 4,
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            const Icon(Icons.water, size: 40, color: Color(0xFF006699)),
-            const SizedBox(height: 8),
-            Text('الحالة الحالية: ${data['status'] ?? 'غير متوفر'}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
-            const SizedBox(height: 5),
-            Text('مستوى الماء: ${data['height'] ?? '--'} ($selectedRegion)', style: const TextStyle(fontSize: 15, color: Colors.grey)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWeatherAndSeaCard(Map<String, dynamic> data) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      elevation: 4,
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Row(
-              children: [
-                Icon(Icons.air, color: Color(0xFF006699)),
-                SizedBox(width: 8),
-                Text('حالة الطقس والبحر', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF006699))),
-              ],
-            ),
-            const Divider(),
-            Row(
-              children: [
-                const Icon(Icons.speed, size: 20, color: Colors.teal),
-                const SizedBox(width: 8),
-                Text('الرياح: ${data['wind'] ?? 'معتدلة'}', style: const TextStyle(fontSize: 14)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const Icon(Icons.waves, size: 20, color: Colors.blueAccent),
-                const SizedBox(width: 8),
-                Text('الأمواج: ${data['wave'] ?? 'معتدل الموج'}', style: const TextStyle(fontSize: 14)),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMoonAndFishingCard(Map<String, dynamic> data) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      elevation: 4,
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Row(
-              children: [
-                Icon(Icons.nightlight_round, color: Color(0xFF006699)),
-                SizedBox(width: 8),
-                Text('حالة القمر وأوقات الصيد (الحمل والفساد)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF006699))),
-              ],
-            ),
-            const Divider(),
-            Row(
-              children: [
-                const Icon(Icons.brightness_2, size: 20, color: Colors.amber),
-                const SizedBox(width: 8),
-                Text('حالة القمر: ${data['moon'] ?? 'معتدل'}', style: const TextStyle(fontSize: 14)),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const Icon(Icons.phishing, size: 20, color: Colors.orange),
-                const SizedBox(width: 8),
-                Expanded(child: Text('تقييم الصيد: ${data['fishing'] ?? 'مناسب'}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500))),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildChartCard(List<FlSpot> spots) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-      elevation: 4,
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('مخطط الحركة (24 ساعة) - $selectedRegion', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 20),
-            SizedBox(
-              height: 200,
-              child: LineChart(
-                LineChartData(
-                  gridData: const FlGridData(show: false),
-                  titlesData: const FlTitlesData(show: false),
-                  borderData: FlBorderData(show: false),
-                  lineBarsData: [
-                    LineChartBarData(
-                      spots: spots,
-                      isCurved: true,
-                      color: const Color(0xFF006699),
-                      barWidth: 4,
-                      belowBarData: BarAreaData(
-                        show: true,
-                        color: const Color(0x33006699),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWeeklyForecastHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
-        Text(
-          'توقعات الأسبوع (7 أيام)',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF006699)),
-        ),
-        Chip(
-          label: Text('تحديث سحابي آلي', style: TextStyle(color: Colors.white, fontSize: 11)),
-          backgroundColor: Colors.teal,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildWeeklyEventsList(List<dynamic> weeklyList) {
-    if (weeklyList.isEmpty) {
-      return const Center(child: Text('لا توجد توقعات أسبوعية متاحة حالياً'));
-    }
-    return Column(
-      children: weeklyList.map((dayData) {
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          elevation: 3,
-          child: ExpansionTile(
-            initiallyExpanded: dayData['day'].toString().contains('اليوم'),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    dayData['day'].toString(),
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF006699)),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.info_outline, color: Color(0xFF006699), size: 22),
-                  tooltip: 'عرض تفاصيل طقس وبحر هذا اليوم',
-                  onPressed: () => _showDayDetailsDialog(context, dayData),
-                ),
-              ],
-            ),
-            leading: const Icon(Icons.calendar_today, color: Color(0xFF006699)),
-            children: (dayData['events'] as List<dynamic>).map((event) {
-              bool isHigh = event['type'].toString().contains('مد');
-              return ListTile(
-                leading: Icon(
-                  isHigh ? Icons.arrow_upward : Icons.arrow_downward,
-                  color: isHigh ? Colors.blue : Colors.orange,
-                ),
-                title: Text(event['type'].toString(), style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text(event['time'].toString()),
-                trailing: Text(
-                  event['height'].toString(),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF006699)),
-                ),
-              );
-            }).toList(),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  void _showDayDetailsDialog(BuildContext context, Map<String, dynamic> dayData) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Row(
-            children: [
-              const Icon(Icons.wb_sunny, color: Color(0xFF006699)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'تفاصيل: ${dayData['day']}',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF006699)),
-                ),
-              ),
-            ],
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _detailRow(Icons.water, 'الحالة:', dayData['status'] ?? 'غير متوفر'),
-                const Divider(),
-                _detailRow(Icons.air, 'الرياح:', dayData['wind'] ?? 'غير متوفر'),
-                const Divider(),
-                _detailRow(Icons.waves, 'الأمواج:', dayData['wave'] ?? 'غير متوفر'),
-                const Divider(),
-                _detailRow(Icons.nightlight_round, 'حالة القمر:', dayData['moon'] ?? 'غير متوفر'),
-                const Divider(),
-                _detailRow(Icons.phishing, 'تقييم الصيد:', dayData['fishing'] ?? 'غير متوفر'),
-              ],
-            ),
-          ),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('مواعيد المد والجزر'),
+          backgroundColor: const Color(0xFF0A4D68),
+          foregroundColor: Colors.white,
           actions: [
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF006699),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('إغلاق', style: TextStyle(color: Colors.white)),
+            IconButton(
+              onPressed: _loadTidesData,
+              tooltip: 'تحديث الآن',
+              icon: const Icon(Icons.refresh),
             ),
           ],
-        );
-      },
-    );
-  }
-
-  Widget _detailRow(IconData icon, String title, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 18, color: const Color(0xFF006699)),
-          const SizedBox(width: 8),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-          const SizedBox(width: 6),
-          Expanded(child: Text(value, style: const TextStyle(fontSize: 13, color: Colors.black87))),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFooterCopyright() {
-    return Column(
-      children: const [
-        Divider(),
-        SizedBox(height: 8),
-        Text(
-          'جميع الحقوق محفوظة © 2026',
-          style: TextStyle(color: Colors.grey, fontSize: 13, fontWeight: FontWeight.bold),
         ),
-        SizedBox(height: 4),
-        Text(
-          'تصميم وتطوير: ماجد الغزالي',
-          style: TextStyle(color: Color(0xFF006699), fontSize: 14, fontWeight: FontWeight.bold),
-        ),
-      ],
-    );
-  }
+        body: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _tidesData.isEmpty
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(_sourceLabel),
+                        const SizedBox(height: 12),
+                        ElevatedButton(
+                          onPressed: _loadTidesData,
+                          child: const Text('إعادة المحاولة'),
+                        ),
+                      ],
+                    ),
+                  )
+                : RefreshIndicator(
+                    onRefresh: _loadTidesData,
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              _isOnlineData
+                                  ? Icons.cloud_done
+                                  : Icons.offline_pin,
+                              size: 18,
+                              color: _isOnlineData
+                                  ? Colors.green[700]
+                                  : Colors.orange[800],
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                _sourceLabel,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: _isOnlineData
+                                      ? Colors.green[800]
+                                      : Colors.orange[900],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        DropdownButtonFormField<String>(
+                          value: _selectedPort,
+                          decoration: const InputDecoration(
+                            labelText: 'اختر الميناء',
+                            border: OutlineInputBorder(),
+                          ),
+                          items: _ports
+                              .map(
+                                (port) => DropdownMenuItem<String>(
+                                  value: port,
+                                  child: Text(port),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() {
+                                _selectedPort = value;
+                              });
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  portData['status']?.toString() ?? '',
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text('الرياح: ${portData['wind'] ?? '-'}'),
+                                Text('الموج: ${portData['wave'] ?? '-'}'),
+                                Text('القمر: ${portData['moon'] ?? '-'}'),
+                                Text('الصيد: ${portData['fishing'] ?? '-'}'),
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (spots.isNotEmpty) ...[
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            height: 180,
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: LineChart(
+                                  LineChartData(
+                                    lineBarsData: [
+                                      LineChartBarData(
+                                        spots: spots,
+                                        isCurved: true,
+                                        barWidth: 3,
+                                        color: const Color(0xFF0A4D68),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        const Text(
+                          'توقعات الأسبوع',
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        ...weeklyList.map((dayItem) {
+                          final dayMap = (dayItem is Map<String, dynamic>)
+                              ? dayItem
+                              : <String, dynamic>{};
+                          final events = (dayMap['events'] is List)
+                              ? (dayMap['events'] as List)
+                              : const [];
 
-  void _shareToWhatsApp(Map<String, dynamic> data) {
-    String shareText = '''
-🌊 *تقرير مواعيد المد والجزر - سلطنة عمان* 🌊
-📍 المنطقة: $selectedRegion
-🔹 الحالة الحالية: ${data['status']} (${data['height']})
-💨 الرياح: ${data['wind']}
-🌊 الأمواج: ${data['wave']}
-🌙 حالة القمر: ${data['moon']}
-🎣 حالة الصيد: ${data['fishing']}
----
-🛠️ تطوير: ماجد الغزالي
-''';
-
-    Clipboard.setData(ClipboardData(text: shareText));
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('تم نسخ تفاصيل التقرير مع اسمك! يمكنك لصقه مباشرة في واتساب 📱'),
-        backgroundColor: Colors.green,
-        duration: Duration(seconds: 4),
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 10),
+                            child: ExpansionTile(
+                              title: Text(
+                                dayMap['day']?.toString() ?? '',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(
+                                dayMap['status']?.toString() ?? '',
+                              ),
+                              children: events.map((ev) {
+                                final evMap = (ev is Map<String, dynamic>)
+                                    ? ev
+                                    : <String, dynamic>{};
+                                return ListTile(
+                                  dense: true,
+                                  title: Text(evMap['type']?.toString() ?? ''),
+                                  trailing: Text(
+                                    '${evMap['time'] ?? ''}  |  ${evMap['height'] ?? ''}',
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+                  ),
       ),
     );
   }
