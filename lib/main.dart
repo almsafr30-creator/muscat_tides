@@ -21,7 +21,13 @@ class MuscatTidesApp extends StatelessWidget {
       title: 'مواقيت المد والجزر',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0A4D68)),
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF061421),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF00B4D8),
+          brightness: Brightness.dark,
+        ),
+        cardColor: const Color(0xFF0D253A),
         useMaterial3: true,
       ),
       home: const TidesHomePage(),
@@ -88,7 +94,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
     Map<String, dynamic>? loadedData;
     bool fromNetwork = false;
 
-    // 1. محاولة الجلب المباشر من GitHub مع منع التخزين المؤقت
+    // 1. الجلب المباشر من GitHub مع منع الكاش القديم
     try {
       final cacheBuster = DateTime.now().millisecondsSinceEpoch;
       final uri = Uri.parse('$kGitHubTidesUrl?t=$cacheBuster');
@@ -104,10 +110,10 @@ class _TidesHomePageState extends State<TidesHomePage> {
         }
       }
     } catch (_) {
-      // في حال عدم توفر الإنترنت أو بطء الشبكة ننتقل للنسخة المحلية
+      // في حال عدم توفر الإنترنت ننتقل للنسخة المحلية الاحتياطية
     }
 
-    // 2. الرجوع إلى النسخة المحلية الاحتياطية في assets إذا لم ينجح الجلب المباشر
+    // 2. النسخة المحلية الاحتياطية من assets
     if (loadedData == null) {
       try {
         final localJsonStr = await rootBundle.loadString('tides_data.json');
@@ -139,7 +145,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
             ? 'محدث تلقائياً من GitHub'
             : 'النسخة المحلية الاحتياطية (بدون إنترنت)';
         _lastUpdatedText = baseDay.isNotEmpty
-            ? 'آخر تحديث: $nowFormatted  |  بيانات: $baseDay'
+            ? 'آخر تحديث: $nowFormatted  |  $baseDay'
             : 'آخر تحديث: $nowFormatted';
         _isLoading = false;
       });
@@ -167,6 +173,171 @@ class _TidesHomePageState extends State<TidesHomePage> {
     return spots;
   }
 
+  void _showDayDetailsDialog(
+    BuildContext context,
+    String portName,
+    Map<String, dynamic> dayMap,
+    Map<String, dynamic> portData,
+  ) {
+    final events = (dayMap['events'] is List)
+        ? (dayMap['events'] as List)
+        : const [];
+
+    final wind = dayMap['wind'] ?? portData['wind'] ?? '-';
+    final wave = dayMap['wave'] ?? portData['wave'] ?? '-';
+    final moon = dayMap['moon'] ?? portData['moon'] ?? '-';
+    final fishing = dayMap['fishing'] ?? portData['fishing'] ?? '-';
+    final status = dayMap['status'] ?? portData['status'] ?? '-';
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF0D253A),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 44,
+                      height: 4,
+                      margin: const EdgeInsets.only(bottom: 14),
+                      decoration: BoxDecoration(
+                        color: Colors.white30,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    dayMap['day']?.toString() ?? 'تفاصيل اليوم',
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF48CAE4),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '$portName — $status',
+                    style: const TextStyle(fontSize: 14, color: Colors.white70),
+                  ),
+                  const Divider(height: 22, color: Colors.white12),
+                  _infoRow(Icons.air, 'حركة الرياح', wind.toString()),
+                  _infoRow(Icons.waves, 'ارتفاع الموج', wave.toString()),
+                  _infoRow(Icons.nightlight_round, 'طور القمر', moon.toString()),
+                  _infoRow(
+                    Icons.phishing,
+                    'أيام الحمل والفساد / الصيد',
+                    fishing.toString(),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'مواعيد المد والجزر وارتفاعاتها:',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF90E0EF),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (events.isEmpty)
+                    const Text(
+                      'لا توجد تفاصيل ساعات مسجلة لهذا اليوم.',
+                      style: TextStyle(color: Colors.white60),
+                    )
+                  else
+                    ...events.map((ev) {
+                      final evMap = (ev is Map<String, dynamic>)
+                          ? ev
+                          : <String, dynamic>{};
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF061421),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white12),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              evMap['type']?.toString() ?? '',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '${evMap['time'] ?? ''}  |  ${evMap['height'] ?? ''}',
+                              style: const TextStyle(color: Color(0xFF48CAE4)),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF0096C7),
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text('إغلاق'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _infoRow(IconData icon, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: const Color(0xFF48CAE4)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                style: const TextStyle(fontSize: 14, color: Colors.white),
+                children: [
+                  TextSpan(
+                    text: '$title: ',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white70,
+                    ),
+                  ),
+                  TextSpan(text: value),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final portData = (_tidesData[_selectedPort] is Map<String, dynamic>)
@@ -184,7 +355,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('مواعيد المد والجزر'),
-          backgroundColor: const Color(0xFF0A4D68),
+          backgroundColor: const Color(0xFF0A2A43),
           foregroundColor: Colors.white,
           actions: [
             IconButton(
@@ -216,9 +387,6 @@ class _TidesHomePageState extends State<TidesHomePage> {
                       padding: const EdgeInsets.all(16),
                       children: [
                         Card(
-                          color: _isOnlineData
-                              ? Colors.green.withValues(alpha: 0.08)
-                              : Colors.orange.withValues(alpha: 0.10),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -235,8 +403,8 @@ class _TidesHomePageState extends State<TidesHomePage> {
                                           : Icons.offline_pin,
                                       size: 18,
                                       color: _isOnlineData
-                                          ? Colors.green[700]
-                                          : Colors.orange[800],
+                                          ? const Color(0xFF4ADE80)
+                                          : const Color(0xFFFBBF24),
                                     ),
                                     const SizedBox(width: 6),
                                     Expanded(
@@ -246,8 +414,8 @@ class _TidesHomePageState extends State<TidesHomePage> {
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
                                           color: _isOnlineData
-                                              ? Colors.green[800]
-                                              : Colors.orange[900],
+                                              ? const Color(0xFF4ADE80)
+                                              : const Color(0xFFFBBF24),
                                         ),
                                       ),
                                     ),
@@ -256,18 +424,18 @@ class _TidesHomePageState extends State<TidesHomePage> {
                                 const SizedBox(height: 4),
                                 Row(
                                   children: [
-                                    Icon(
+                                    const Icon(
                                       Icons.update,
                                       size: 16,
-                                      color: Colors.grey[700],
+                                      color: Colors.white60,
                                     ),
                                     const SizedBox(width: 6),
                                     Expanded(
                                       child: Text(
                                         _lastUpdatedText,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 12,
-                                          color: Colors.grey[800],
+                                          color: Colors.white70,
                                         ),
                                       ),
                                     ),
@@ -312,6 +480,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
+                                    color: Color(0xFF48CAE4),
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -337,7 +506,7 @@ class _TidesHomePageState extends State<TidesHomePage> {
                                         spots: spots,
                                         isCurved: true,
                                         barWidth: 3,
-                                        color: const Color(0xFF0A4D68),
+                                        color: const Color(0xFF48CAE4),
                                       ),
                                     ],
                                   ),
@@ -375,18 +544,51 @@ class _TidesHomePageState extends State<TidesHomePage> {
                               subtitle: Text(
                                 dayMap['status']?.toString() ?? '',
                               ),
-                              children: events.map((ev) {
-                                final evMap = (ev is Map<String, dynamic>)
-                                    ? ev
-                                    : <String, dynamic>{};
-                                return ListTile(
-                                  dense: true,
-                                  title: Text(evMap['type']?.toString() ?? ''),
-                                  trailing: Text(
-                                    '${evMap['time'] ?? ''}  |  ${evMap['height'] ?? ''}',
+                              children: [
+                                ...events.map((ev) {
+                                  final evMap = (ev is Map<String, dynamic>)
+                                      ? ev
+                                      : <String, dynamic>{};
+                                  return ListTile(
+                                    dense: true,
+                                    title: Text(
+                                      evMap['type']?.toString() ?? '',
+                                    ),
+                                    trailing: Text(
+                                      '${evMap['time'] ?? ''}  |  ${evMap['height'] ?? ''}',
+                                    ),
+                                  );
+                                }),
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    14,
+                                    4,
+                                    14,
+                                    12,
                                   ),
-                                );
-                              }).toList(),
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: OutlinedButton.icon(
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: const Color(0xFF48CAE4),
+                                        side: const BorderSide(
+                                          color: Color(0xFF0096C7),
+                                        ),
+                                      ),
+                                      onPressed: () => _showDayDetailsDialog(
+                                        context,
+                                        _selectedPort,
+                                        dayMap,
+                                        portData,
+                                      ),
+                                      icon: const Icon(Icons.waves, size: 18),
+                                      label: const Text(
+                                        'تفاصيل اليوم (الرياح، المد والجزر، الحمل والفساد)',
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           );
                         }),
