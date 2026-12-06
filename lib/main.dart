@@ -43,11 +43,41 @@ class _TidesHomePageState extends State<TidesHomePage> {
   bool _isLoading = true;
   bool _isOnlineData = false;
   String _sourceLabel = 'جاري تحميل البيانات...';
+  String _lastUpdatedText = 'غير متوفر بعد';
 
   @override
   void initState() {
     super.initState();
     _loadTidesData();
+  }
+
+  String _formatDateTime(DateTime dt) {
+    final day = dt.day.toString().padLeft(2, '0');
+    final month = dt.month.toString().padLeft(2, '0');
+    final year = dt.year.toString();
+    final hour24 = dt.hour;
+    final period = hour24 >= 12 ? 'م' : 'ص';
+    final hour12 = (hour24 % 12 == 0 ? 12 : hour24 % 12)
+        .toString()
+        .padLeft(2, '0');
+    final minute = dt.minute.toString().padLeft(2, '0');
+    return '$day/$month/$year - $hour12:$minute $period';
+  }
+
+  String _extractDataBaseDate(Map<String, dynamic> data) {
+    for (final value in data.values) {
+      if (value is Map<String, dynamic> && value['weekly'] is List) {
+        final weekly = value['weekly'] as List;
+        if (weekly.isNotEmpty && weekly.first is Map<String, dynamic>) {
+          final firstDay =
+              (weekly.first as Map<String, dynamic>)['day']?.toString() ?? '';
+          if (firstDay.isNotEmpty) {
+            return firstDay;
+          }
+        }
+      }
+    }
+    return '';
   }
 
   Future<void> _loadTidesData() async {
@@ -97,6 +127,8 @@ class _TidesHomePageState extends State<TidesHomePage> {
       final portList = loadedData.keys.toList();
       final nextPort =
           portList.contains(_selectedPort) ? _selectedPort : portList.first;
+      final baseDay = _extractDataBaseDate(loadedData);
+      final nowFormatted = _formatDateTime(DateTime.now());
 
       setState(() {
         _tidesData = loadedData!;
@@ -106,11 +138,15 @@ class _TidesHomePageState extends State<TidesHomePage> {
         _sourceLabel = fromNetwork
             ? 'محدث تلقائياً من GitHub'
             : 'النسخة المحلية الاحتياطية (بدون إنترنت)';
+        _lastUpdatedText = baseDay.isNotEmpty
+            ? 'آخر تحديث: $nowFormatted  |  بيانات: $baseDay'
+            : 'آخر تحديث: $nowFormatted';
         _isLoading = false;
       });
     } else {
       setState(() {
         _sourceLabel = 'تعذر تحميل بيانات المد والجزر';
+        _lastUpdatedText = 'آخر تحديث: غير متاح';
         _isLoading = false;
       });
     }
@@ -179,31 +215,67 @@ class _TidesHomePageState extends State<TidesHomePage> {
                     child: ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
-                        Row(
-                          children: [
-                            Icon(
-                              _isOnlineData
-                                  ? Icons.cloud_done
-                                  : Icons.offline_pin,
-                              size: 18,
-                              color: _isOnlineData
-                                  ? Colors.green[700]
-                                  : Colors.orange[800],
+                        Card(
+                          color: _isOnlineData
+                              ? Colors.green.withValues(alpha: 0.08)
+                              : Colors.orange.withValues(alpha: 0.10),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
                             ),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                _sourceLabel,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: _isOnlineData
-                                      ? Colors.green[800]
-                                      : Colors.orange[900],
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(
+                                      _isOnlineData
+                                          ? Icons.cloud_done
+                                          : Icons.offline_pin,
+                                      size: 18,
+                                      color: _isOnlineData
+                                          ? Colors.green[700]
+                                          : Colors.orange[800],
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Expanded(
+                                      child: Text(
+                                        _sourceLabel,
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.bold,
+                                          color: _isOnlineData
+                                              ? Colors.green[800]
+                                              : Colors.orange[900],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.update,
+                                      size: 16,
+                                      color: Colors.grey[700],
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Expanded(
+                                      child: Text(
+                                        _lastUpdatedText,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey[800],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
