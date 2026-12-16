@@ -5,7 +5,8 @@ import 'package:http/http.dart' as http;
 import 'package:fl_chart/fl_chart.dart';
 
 const String kGitHubTidesUrl =
-    'https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json';
+    'https://raw.githubusercontent.com/almsafr30-creator/muscat_tides/main/tides_data.json
+';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
